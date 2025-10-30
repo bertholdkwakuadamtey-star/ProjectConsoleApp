@@ -1,0 +1,17 @@
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\bin\Debug\net9.0\ProjectConsoleApp.exe
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\bin\Debug\net9.0\ProjectConsoleApp.deps.json
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\bin\Debug\net9.0\ProjectConsoleApp.runtimeconfig.json
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\bin\Debug\net9.0\ProjectConsoleApp.dll
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\bin\Debug\net9.0\ProjectConsoleApp.pdb
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectConsoleApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectConsoleApp.AssemblyInfoInputs.cache
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectConsoleApp.AssemblyInfo.cs
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectConsoleApp.csproj.CoreCompileInputs.cache
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectConsoleApp.dll
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\refint\ProjectConsoleApp.dll
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectConsoleApp.pdb
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectConsoleApp.genruntimeconfig.cache
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ref\ProjectConsoleApp.dll
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\bin\Debug\net9.0\Pastel.dll
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectConsoleApp.csproj.AssemblyReference.cache
+C:\Users\Dell\Documents\ProjectConsoleApp\ProjectConsoleApp\obj\Debug\net9.0\ProjectC.CB49BEA8.Up2Date

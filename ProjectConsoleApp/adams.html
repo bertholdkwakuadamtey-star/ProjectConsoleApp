@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact — Adams</title>
+    <style>
+        :root {
+            --max-width: 720px;
+            --accent: #0b76ef;
+            --bg: #f7f9fc;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --radius: 10px;
+            --gap: 14px;
+        }
+        html,body{height:100%;}
+        body{
+            margin:0;
+            font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+            background:linear-gradient(180deg,#eef6ff 0%,var(--bg) 100%);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:32px;
+            color:#111827;
+        }
+        .container{
+            width:100%;
+            max-width:var(--max-width);
+            background:var(--card);
+            border-radius:var(--radius);
+            box-shadow:0 8px 30px rgba(16,24,40,0.08);
+            padding:28px;
+        }
+        h1{margin:0 0 8px;font-size:1.25rem;}
+        p.lead{margin:0 0 18px;color:var(--muted);font-size:0.95rem;}
+        form {
+            display:grid;
+            gap:var(--gap);
+            grid-template-columns:1fr 1fr;
+        }
+        .full { grid-column: 1 / -1; }
+        label{
+            display:block;
+            font-size:0.85rem;
+            margin-bottom:6px;
+            color:#111827;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width:100%;
+            padding:10px 12px;
+            border:1px solid #e6edf3;
+            border-radius:8px;
+            background:white;
+            font-size:0.95rem;
+            box-sizing:border-box;
+        }
+        textarea { min-height:120px; resize:vertical; }
+        .row { display:flex; gap:12px; }
+        .helper { font-size:0.85rem; color:var(--muted); margin-top:6px; }
+        .actions { display:flex; gap:12px; justify-content:flex-end; align-items:center; }
+        button {
+            background:var(--accent);
+            color:white;
+            border:0;
+            padding:10px 16px;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:600;
+        }
+        button[disabled]{opacity:0.6; cursor:not-allowed;}
+        .secondary {
+            background:transparent;
+            border:1px solid #d1d9e6;
+            color:#111827;
+        }
+        .message {
+            padding:10px 12px;
+            border-radius:8px;
+            font-size:0.95rem;
+            display:none;
+        }
+        .message.success { background:#ecfdf5; color:#065f46; border:1px solid #bbf7d0; }
+        .message.error { background:#fff1f2; color:#9f1239; border:1px solid #fecaca; }
+        @media (max-width:640px){
+            form { grid-template-columns:1fr; }
+            .actions { justify-content:stretch; flex-direction:column-reverse; }
+            .row { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container" role="main">
+        <h1>Contact</h1>
+        <p class="lead">Send a message and I'll get back to you. Required fields are marked with *</p>
+
+        <div id="msg" class="message" role="status" aria-live="polite"></div>
+
+        <form id="contactForm" novalidate>
+            <div class="full">
+                <label for="subject">Subject *</label>
+                <input id="subject" name="subject" type="text" required placeholder="Brief subject">
+            </div>
+
+            <div>
+                <label for="firstName">First name *</label>
+                <input id="firstName" name="firstName" type="text" required placeholder="First name">
+            </div>
+
+            <div>
+                <label for="lastName">Last name</label>
+                <input id="lastName" name="lastName" type="text" placeholder="Last name">
+            </div>
+
+            <div>
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com">
+            </div>
+
+            <div>
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" pattern="^\+?[0-9\s\-()]{7,20}$" placeholder="+1 555 555 5555">
+                <div class="helper">Optional — international numbers allowed</div>
+            </div>
+
+            <div class="full">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" required placeholder="Write your message here..."></textarea>
+            </div>
+
+            <div>
+                <label for="reason">Reason</label>
+                <select id="reason" name="reason">
+                    <option value="">Choose one (optional)</option>
+                    <option>General question</option>
+                    <option>Bug report</option>
+                    <option>Feature request</option>
+                    <option>Partnership</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="attachment">Attachment</label>
+                <input id="attachment" name="attachment" type="file" accept=".png,.jpg,.jpeg,.pdf,.txt">
+                <div class="helper">Max file size: 5MB</div>
+            </div>
+
+            <div class="full actions">
+                <button type="button" class="secondary" id="clearBtn">Clear</button>
+                <button type="submit" id="submitBtn">Send message</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // Lightweight client-side handling: validate, show message, and (optionally) send to server.
+        const form = document.getElementById('contactForm');
+        const msg = document.getElementById('msg');
+        const submitBtn = document.getElementById('submitBtn');
+        const clearBtn = document.getElementById('clearBtn');
+
+        function showMessage(text, type = 'success') {
+            msg.textContent = text;
+            msg.className = 'message ' + (type === 'error' ? 'error' : 'success');
+            msg.style.display = 'block';
+        }
+
+        function clearMessage() {
+            msg.style.display = 'none';
+            msg.textContent = '';
+            msg.className = 'message';
+        }
+
+        clearBtn.addEventListener('click', () => {
+            form.reset();
+            clearMessage();
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearMessage();
+
+            // Native constraint validation
+            if (!form.checkValidity()) {
+                // Let browser show native hints for invalid fields
+                form.reportValidity();
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // Collect form data
+            const data = new FormData(form);
+
+            // Example: log data to console (for local debugging)
+            // Remove file content when logging to avoid huge output
+            const preview = Object.fromEntries([...data.entries()].map(([k, v]) => [k, (v instanceof File ? v.name : v)]));
+            console.log('Contact form submitted:', preview);
+
+            // Optionally send to server. Replace '/api/contact' with your endpoint.
+            // try {
+            //   const response = await fetch('/api/contact', { method: 'POST', body: data });
+            //   if (!response.ok) throw new Error('Network response was not ok');
+            //   showMessage('Message sent — thank you!', 'success');
+            // } catch (err) {
+            //   console.error(err);
+            //   showMessage('Failed to send message. Please try again later.', 'error');
+            // }
+
+            // For now, simulate success
+            setTimeout(() => {
+                showMessage('Message saved locally (no server configured). Replace the client code to POST to your API.', 'success');
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send message';
+            }, 600);
+        });
+    </script>
+</body>
+</html>
